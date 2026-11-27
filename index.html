@@ -1,0 +1,1923 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#03395e">
+<meta name="description" content="RENACON CONTABILIDADE. Inteligência contábil e estratégia para empresas que querem ir mais longe.">
+
+<title>RENACON CONTABILIDADE | Inteligência para evoluir</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --blue: #03395e;
+    --blue-dark: #021e35;
+    --blue-light: #07517c;
+    --lime: #a6be39;
+    --white: #ffffff;
+    --muted: #9eb4c4;
+    --surface: #092d48;
+    --font: 'Manrope', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: #f7f9fb;
+    font-family: 'DM Sans', sans-serif;
+    color: #142b3c;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+.container {
+    width: min(1160px, 90%);
+    margin: auto;
+}
+
+/* PRELOADER */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--blue-dark);
+    display: grid;
+    place-items: center;
+    transition: opacity .6s, visibility .6s;
+}
+
+.preloader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.preloader-content {
+    text-align: center;
+    color: white;
+    font-family: var(--font);
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.loader-line {
+    width: 150px;
+    height: 3px;
+    background: #ffffff20;
+    margin: 22px auto;
+    overflow: hidden;
+}
+
+.loader-line::after {
+    content: "";
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: var(--lime);
+    animation: loading 1s infinite ease-in-out;
+}
+
+@keyframes loading {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(350%); }
+}
+
+/* HEADER */
+
+header {
+    height: 88px;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    transition: .35s;
+    border-bottom: 1px solid transparent;
+}
+
+header.scrolled {
+    background: rgba(2, 30, 53, .94);
+    backdrop-filter: blur(18px);
+    height: 72px;
+    border-bottom-color: #ffffff12;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: white;
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: 20px;
+    letter-spacing: -1px;
+}
+
+.brand-symbol {
+    width: 39px;
+    height: 39px;
+    border: 1px solid #a6be3980;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: var(--lime);
+    font-size: 20px;
+    transform: rotate(-8deg);
+}
+
+.brand span {
+    color: var(--lime);
+}
+
+.brand small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    font-weight: 500;
+    color: #a8bfce;
+    margin-top: 2px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 34px;
+    color: #d0dce5;
+    font-size: 13px;
+}
+
+.nav-links a {
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--lime);
+}
+
+.nav-cta {
+    padding: 13px 21px;
+    border-radius: 5px;
+    color: var(--blue-dark) !important;
+    background: var(--lime);
+    font-weight: 800;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px #a6be3940;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 0;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    min-height: 780px;
+    padding: 160px 0 105px;
+    background:
+        radial-gradient(ellipse at 75% 40%, #07517c 0%, transparent 42%),
+        radial-gradient(ellipse at 5% 100%, #07517c55, transparent 45%),
+        linear-gradient(125deg, #021e35, #03395e 65%, #042b48);
+    color: white;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff09 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff09 1px, transparent 1px);
+    background-size: 70px 70px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border: 1px solid #a6be391a;
+    border-radius: 50%;
+    right: -200px;
+    top: 10%;
+    box-shadow: 0 0 0 70px #a6be3908, 0 0 0 140px #a6be3905;
+    animation: orbit 18s linear infinite;
+}
+
+@keyframes orbit {
+    to { transform: rotate(360deg); }
+}
+
+.hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hero-content {
+    max-width: 630px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--lime);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 27px;
+}
+
+.eyebrow::before {
+    content: "";
+    height: 1px;
+    width: 30px;
+    background: var(--lime);
+}
+
+.hero h1 {
+    font-family: var(--font);
+    font-size: clamp(45px, 5.5vw, 76px);
+    line-height: 1.06;
+    letter-spacing: -4px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: var(--lime);
+    display: block;
+}
+
+.hero-description {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #b9cad6;
+    max-width: 440px;
+    margin: 28px 0 35px;
+}
+
+.hero-buttons {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 25px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    transition: .35s;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.btn-primary {
+    background: var(--lime);
+    color: var(--blue-dark);
+    box-shadow: 0 8px 35px #a6be3920;
+}
+
+.btn-primary:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px #a6be3945;
+}
+
+.btn-outline {
+    color: white;
+    border-color: #ffffff45;
+    background: #ffffff08;
+}
+
+.btn-outline:hover {
+    border-color: var(--lime);
+    color: var(--lime);
+    transform: translateY(-4px);
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #a9c0ce;
+    font-size: 11px;
+    margin-top: 38px;
+}
+
+.hero-note i {
+    width: 7px;
+    height: 7px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--lime);
+}
+
+/* DASHBOARD VISUAL */
+
+.visual-area {
+    position: relative;
+    min-height: 470px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1000px;
+}
+
+.visual-orbit {
+    position: absolute;
+    width: 430px;
+    height: 430px;
+    border: 1px solid #a6be3928;
+    border-radius: 50%;
+    animation: float 7s ease-in-out infinite;
+}
+
+.visual-orbit::before,
+.visual-orbit::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ffffff12;
+    border-radius: 50%;
+    inset: 40px;
+}
+
+.visual-orbit::after {
+    inset: 90px;
+}
+
+@keyframes float {
+    50% { transform: translateY(-18px) rotate(5deg); }
+}
+
+.dashboard {
+    position: relative;
+    width: 390px;
+    padding: 23px;
+    background: linear-gradient(145deg, #ffffff18, #ffffff05);
+    border: 1px solid #ffffff30;
+    border-radius: 17px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 35px 90px #00000050;
+    transform: rotateY(-9deg) rotateX(5deg);
+    animation: dashboardFloat 6s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes dashboardFloat {
+    50% { transform: translateY(-12px) rotateY(-5deg) rotateX(2deg); }
+}
+
+.dash-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ffffff20;
+}
+
+.dash-label {
+    color: #a9c1d0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.dash-status {
+    font-size: 9px;
+    color: var(--lime);
+    background: #a6be3918;
+    padding: 7px 10px;
+    border-radius: 20px;
+}
+
+.dash-title {
+    font-size: 20px;
+    font-family: var(--font);
+    font-weight: 800;
+    color: white;
+    margin: 23px 0 4px;
+}
+
+.dash-subtitle {
+    color: #a9c1d0;
+    font-size: 11px;
+}
+
+.chart {
+    height: 155px;
+    margin-top: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.chart-line {
+    stroke-dasharray: 600;
+    stroke-dashoffset: 600;
+    animation: draw 2.5s 1s forwards ease-out;
+}
+
+@keyframes draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.chart-area {
+    opacity: 0;
+    animation: fadeIn 1s 2s forwards;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+.dash-bottom {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.dash-box {
+    padding: 13px;
+    background: #ffffff0d;
+    border: 1px solid #ffffff12;
+    border-radius: 8px;
+}
+
+.dash-box small {
+    display: block;
+    font-size: 9px;
+    color: #a9c1d0;
+}
+
+.dash-box strong {
+    display: block;
+    color: white;
+    font-size: 17px;
+    margin-top: 7px;
+}
+
+.dash-box strong em {
+    font-style: normal;
+    color: var(--lime);
+}
+
+.float-card {
+    position: absolute;
+    z-index: 3;
+    padding: 15px 18px;
+    background: #0b4363;
+    border: 1px solid #ffffff30;
+    border-radius: 10px;
+    box-shadow: 0 15px 40px #00000030;
+    animation: cardFloat 5s ease-in-out infinite;
+}
+
+.float-card.one {
+    top: 52px;
+    right: -12px;
+}
+
+.float-card.two {
+    bottom: 45px;
+    left: -25px;
+    animation-delay: -2s;
+}
+
+@keyframes cardFloat {
+    50% { transform: translateY(-12px); }
+}
+
+.float-card small {
+    color: #a9c1d0;
+    display: block;
+    font-size: 9px;
+}
+
+.float-card strong {
+    color: var(--lime);
+    font-family: var(--font);
+    font-size: 17px;
+    display: block;
+    margin-top: 5px;
+}
+
+.visual-dot {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    background: var(--lime);
+    border-radius: 50%;
+    box-shadow: 0 0 20px var(--lime);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { box-shadow: 0 0 30px 10px #a6be3930; }
+}
+
+/* MARQUEE */
+
+.marquee {
+    background: var(--lime);
+    color: var(--blue-dark);
+    overflow: hidden;
+    padding: 16px 0;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 28s linear infinite;
+}
+
+.marquee-track span {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 0 35px;
+    white-space: nowrap;
+}
+
+.marquee-track span::after {
+    content: "✳";
+    margin-left: 65px;
+}
+
+@keyframes marquee {
+    to { transform: translateX(-50%); }
+}
+
+/* SECTION GENERAL */
+
+.section {
+    padding: 115px 0;
+}
+
+.section-label {
+    color: #6c8b31;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 800;
+    margin-bottom: 17px;
+}
+
+.section-heading {
+    font-family: var(--font);
+    font-size: clamp(34px, 4vw, 51px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+    font-weight: 800;
+}
+
+.section-heading span {
+    color: #83a52c;
+}
+
+.section-description {
+    color: #71818d;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 440px;
+    margin-top: 18px;
+}
+
+/* SERVICES */
+
+.services {
+    background: #f7f9fb;
+}
+
+.services-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 35px;
+    margin-bottom: 55px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.service-card {
+    position: relative;
+    padding: 33px 29px;
+    background: white;
+    border: 1px solid #e8edf0;
+    border-radius: 10px;
+    min-height: 225px;
+    overflow: hidden;
+    transition: .4s;
+}
+
+.service-card::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: #a6be3912;
+    right: -90px;
+    bottom: -100px;
+    transition: .5s;
+}
+
+.service-card:hover {
+    transform: translateY(-9px);
+    border-color: #a6be39;
+    box-shadow: 0 25px 55px #03395e12;
+}
+
+.service-card:hover::after {
+    transform: scale(2);
+}
+
+.service-icon {
+    width: 49px;
+    height: 49px;
+    display: grid;
+    place-items: center;
+    color: #77982a;
+    background: #a6be391a;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    transition: .4s;
+}
+
+.service-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+}
+
+.service-card:hover .service-icon {
+    background: var(--lime);
+    color: var(--blue-dark);
+    transform: rotate(-8deg);
+}
+
+.service-card h3 {
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 10px;
+    position: relative;
+    z-index: 1;
+}
+
+.service-card p {
+    color: #84919a;
+    font-size: 12px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+}
+
+.service-number {
+    position: absolute;
+    top: 24px;
+    right: 25px;
+    font-size: 11px;
+    color: #c4cdd2;
+    font-weight: 700;
+}
+
+/* DIFFERENTIALS */
+
+.differentials {
+    position: relative;
+    background:
+        radial-gradient(circle at 85% 40%, #07517c, transparent 38%),
+        linear-gradient(120deg, #021e35, #03395e);
+    color: white;
+    overflow: hidden;
+}
+
+.differentials::before {
+    content: "";
+    position: absolute;
+    width: 550px;
+    height: 550px;
+    border: 1px solid #ffffff10;
+    border-radius: 50%;
+    right: -200px;
+    top: 10%;
+    box-shadow: 0 0 0 70px #ffffff05, 0 0 0 140px #ffffff03;
+}
+
+.diff-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 80px;
+}
+
+.differentials .section-heading {
+    max-width: 540px;
+}
+
+.differentials .section-description {
+    color: #aec0cc;
+}
+
+.diff-highlight {
+    color: var(--lime);
+}
+
+.diff-list {
+    margin-top: 38px;
+}
+
+.diff-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+    border-bottom: 1px solid #ffffff1c;
+}
+
+.diff-item:last-child {
+    border: none;
+}
+
+.diff-item > span {
+    color: var(--lime);
+    font-size: 11px;
+    font-weight: 800;
+    border: 1px solid #a6be3960;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+}
+
+.diff-item strong {
+    font-family: var(--font);
+    font-size: 15px;
+}
+
+/* GRAPHIC */
+
+.strategy-graphic {
+    position: relative;
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.graphic-ring {
+    position: absolute;
+    width: 330px;
+    height: 330px;
+    border: 1px solid #a6be3950;
+    border-radius: 50%;
+    animation: orbit 22s linear infinite;
+}
+
+.graphic-ring::before {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px dashed #ffffff35;
+    border-radius: 50%;
+}
+
+.graphic-core {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #a6be39, #55741d 75%);
+    display: grid;
+    place-items: center;
+    color: var(--blue-dark);
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: 19px;
+    box-shadow: 0 0 80px #a6be3935, inset 0 0 35px #ffffff40;
+    animation: coreFloat 4s ease-in-out infinite;
+    z-index: 2;
+}
+
+@keyframes coreFloat {
+    50% { transform: scale(1.06); }
+}
+
+.graphic-point {
+    position: absolute;
+    width: 72px;
+    height: 72px;
+    border-radius: 15px;
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    backdrop-filter: blur(10px);
+    display: grid;
+    place-items: center;
+    color: var(--lime);
+    font-size: 25px;
+    z-index: 3;
+}
+
+.graphic-point.p1 { top: 10px; left: 50%; transform: translateX(-50%); }
+.graphic-point.p2 { bottom: 45px; left: 5px; }
+.graphic-point.p3 { bottom: 45px; right: 5px; }
+
+/* FINAL CTA */
+
+.final-cta {
+    padding: 110px 0;
+    background: #edf2f5;
+    overflow: hidden;
+    position: relative;
+}
+
+.final-cta::after {
+    content: "RENACON";
+    position: absolute;
+    right: -40px;
+    bottom: -80px;
+    font-family: var(--font);
+    font-weight: 800;
+    font-size: clamp(100px, 20vw, 260px);
+    color: #03395e07;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.cta-box {
+    position: relative;
+    z-index: 1;
+    background:
+        radial-gradient(circle at 85% 20%, #07517c, transparent 35%),
+        linear-gradient(120deg, #021e35, #03395e);
+    border-radius: 15px;
+    padding: 75px;
+    color: white;
+    overflow: hidden;
+}
+
+.cta-box::after {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid #a6be3935;
+    border-radius: 50%;
+    right: -110px;
+    top: -150px;
+    box-shadow: 0 0 0 50px #a6be3908, 0 0 0 100px #a6be3905;
+}
+
+.cta-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 2;
+}
+
+.cta-content h2 {
+    font-family: var(--font);
+    font-size: clamp(35px, 4vw, 54px);
+    line-height: 1.12;
+    letter-spacing: -2px;
+}
+
+.cta-content h2 span {
+    color: var(--lime);
+}
+
+.cta-content p {
+    color: #b4c5d1;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 20px 0 28px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #021a2d;
+    color: white;
+    padding: 55px 0 25px;
+}
+
+.footer-main {
+    display: flex;
+    justify-content: space-between;
+    gap: 35px;
+    padding-bottom: 45px;
+    flex-wrap: wrap;
+}
+
+.footer-brand p {
+    color: #8fa7b8;
+    font-size: 12px;
+    margin-top: 17px;
+    line-height: 1.8;
+    max-width: 250px;
+}
+
+.footer-column h4 {
+    font-family: var(--font);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.footer-column a,
+.footer-column p {
+    display: block;
+    font-size: 12px;
+    color: #8fa7b8;
+    margin-bottom: 12px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--lime);
+}
+
+.footer-bottom {
+    padding-top: 22px;
+    border-top: 1px solid #ffffff17;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #7890a1;
+    font-size: 10px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+    position: fixed;
+    z-index: 900;
+    bottom: 25px;
+    right: 25px;
+    width: 57px;
+    height: 57px;
+    border-radius: 50%;
+    background: #20c875;
+    color: white;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 8px 30px #20c87550;
+    transition: .3s;
+}
+
+.whatsapp:hover {
+    transform: scale(1.1) translateY(-4px);
+}
+
+.whatsapp svg {
+    width: 27px;
+    height: 27px;
+    fill: currentColor;
+}
+
+/* REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.delay-1 { transition-delay: .12s; }
+.delay-2 { transition-delay: .24s; }
+.delay-3 { transition-delay: .36s; }
+
+/* PARTICLES */
+
+.particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--lime);
+    border-radius: 50%;
+    opacity: .5;
+    animation: particleMove linear infinite;
+}
+
+@keyframes particleMove {
+    from { transform: translateY(0); opacity: 0; }
+    20% { opacity: .7; }
+    to { transform: translateY(-450px); opacity: 0; }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 950px) {
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .hero-content {
+        max-width: 700px;
+    }
+
+    .visual-area {
+        min-height: 440px;
+    }
+
+    .diff-grid {
+        gap: 30px;
+    }
+
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cta-box {
+        padding: 55px 40px;
+    }
+}
+
+@media (max-width: 700px) {
+    header {
+        height: 72px;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        padding: 25px 5%;
+        background: #021e35;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 22px;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: .3s;
+        border-top: 1px solid #ffffff15;
+    }
+
+    .nav-links.active {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-cta {
+        text-align: center;
+    }
+
+    .hero {
+        padding: 135px 0 75px;
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(43px, 11vw, 60px);
+        letter-spacing: -2.5px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .visual-area {
+        min-height: 370px;
+        transform: scale(.9);
+        margin: -10px -20px;
+    }
+
+    .dashboard {
+        width: min(350px, 90%);
+    }
+
+    .visual-orbit {
+        width: 350px;
+        height: 350px;
+    }
+
+    .float-card.one {
+        right: -2px;
+        top: 15px;
+    }
+
+    .float-card.two {
+        left: -5px;
+        bottom: 15px;
+    }
+
+    .services-header {
+        display: block;
+    }
+
+    .services-header .section-description {
+        margin-bottom: 25px;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card {
+        min-height: 195px;
+    }
+
+    .section {
+        padding: 80px 0;
+    }
+
+    .diff-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .strategy-graphic {
+        min-height: 340px;
+    }
+
+    .graphic-ring {
+        width: 270px;
+        height: 270px;
+    }
+
+    .graphic-core {
+        width: 145px;
+        height: 145px;
+        font-size: 16px;
+    }
+
+    .graphic-point {
+        width: 60px;
+        height: 60px;
+    }
+
+    .cta-box {
+        padding: 45px 25px;
+    }
+
+    .footer-main {
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 390px) {
+    .brand {
+        font-size: 17px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .visual-area {
+        transform: scale(.78);
+        margin: -35px -40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+    <div class="preloader-content">
+        RENACON<span style="color:#a6be39">.</span>
+        <div class="loader-line"></div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header id="header">
+    <div class="container nav">
+
+        <a href="#inicio" class="brand">
+            <div class="brand-symbol">R</div>
+            <div>
+                RENACON<span>.</span>
+                <small>CONTABILIDADE</small>
+            </div>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+            ☰
+        </button>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#inicio">Início</a>
+            <a href="#servicos">Soluções</a>
+            <a href="#diferenciais">Diferenciais</a>
+            <a href="#contato" class="nav-cta">Vamos conversar ↗</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+
+    <div class="particles" id="particles"></div>
+
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="eyebrow reveal">
+                CONTABILIDADE DA NOVA GERAÇÃO
+            </div>
+
+            <h1 class="reveal delay-1">
+                SEU NEGÓCIO EVOLUI.
+                <span>SUA CONTABILIDADE TAMBÉM.</span>
+            </h1>
+
+            <p class="hero-description reveal delay-2">
+                Inteligência contábil e estratégia para empresas
+                que querem ir mais longe.
+            </p>
+
+            <div class="hero-buttons reveal delay-3">
+                <a href="#servicos" class="btn btn-primary">
+                    QUERO CONHECER <span>↗</span>
+                </a>
+
+                <a href="#contato" class="btn btn-outline">
+                    FALAR COM UM ESPECIALISTA
+                </a>
+            </div>
+
+            <div class="hero-note reveal delay-3">
+                <i></i>
+                CONTABILIDADE COM VISÃO DE FUTURO.
+            </div>
+
+        </div>
+
+        <!-- DASHBOARD ILUSTRATIVO -->
+        <div class="visual-area">
+
+            <div class="visual-orbit"></div>
+
+            <div class="dashboard">
+
+                <div class="dash-top">
+                    <span class="dash-label">RENACON / INSIGHTS</span>
+                    <span class="dash-status">● VISÃO ESTRATÉGICA</span>
+                </div>
+
+                <div class="dash-title">Inteligência em movimento.</div>
+                <div class="dash-subtitle">
+                    Uma nova perspectiva para sua gestão.
+                </div>
+
+                <div class="chart">
+                    <svg viewBox="0 0 350 150" preserveAspectRatio="none">
+
+                        <defs>
+                            <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#a6be39" stop-opacity=".35"/>
+                                <stop offset="100%" stop-color="#a6be39" stop-opacity="0"/>
+                            </linearGradient>
+                        </defs>
+
+                        <g stroke="#ffffff15" stroke-width="1">
+                            <path d="M0 30 H350"/>
+                            <path d="M0 70 H350"/>
+                            <path d="M0 110 H350"/>
+                        </g>
+
+                        <path class="chart-area"
+                            d="M0 125 L45 110 L90 115 L135 75 L180 90 L225 48 L270 60 L315 20 L350 12 L350 150 L0 150 Z"
+                            fill="url(#chartGradient)"/>
+
+                        <path class="chart-line"
+                            d="M0 125 L45 110 L90 115 L135 75 L180 90 L225 48 L270 60 L315 20 L350 12"
+                            fill="none"
+                            stroke="#a6be39"
+                            stroke-width="3"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"/>
+
+                        <circle cx="350" cy="12" r="5" fill="#a6be39"/>
+                    </svg>
+                </div>
+
+                <div class="dash-bottom">
+                    <div class="dash-box">
+                        <small>VISÃO DE GESTÃO</small>
+                        <strong>Estratégia <em>↗</em></strong>
+                    </div>
+
+                    <div class="dash-box">
+                        <small>INTELIGÊNCIA</small>
+                        <strong>Decisões <em>✳</em></strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="float-card one">
+                <small>GESTÃO INTELIGENTE</small>
+                <strong>+ Estratégia</strong>
+            </div>
+
+            <div class="float-card two">
+                <small>SEU PRÓXIMO PASSO</small>
+                <strong>EVOLUÇÃO ↗</strong>
+            </div>
+
+            <div class="visual-dot" style="top:10%;left:15%"></div>
+            <div class="visual-dot" style="bottom:12%;right:12%"></div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+    <div class="marquee-track">
+        <span>CONTABILIDADE ESTRATÉGICA</span>
+        <span>INTELIGÊNCIA EMPRESARIAL</span>
+        <span>GESTÃO COM VISÃO DE FUTURO</span>
+        <span>DECISÕES MAIS INTELIGENTES</span>
+        <span>CONTABILIDADE ESTRATÉGICA</span>
+        <span>INTELIGÊNCIA EMPRESARIAL</span>
+        <span>GESTÃO COM VISÃO DE FUTURO</span>
+        <span>DECISÕES MAIS INTELIGENTES</span>
+    </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="section services" id="servicos">
+
+    <div class="container">
+
+        <div class="services-header">
+
+            <div class="reveal">
+                <div class="section-label">01 / NOSSAS SOLUÇÕES</div>
+
+                <h2 class="section-heading">
+                    TUDO O QUE SUA EMPRESA PRECISA.
+                    <span>SEM COMPLICAÇÃO.</span>
+                </h2>
+            </div>
+
+            <p class="section-description reveal">
+                Soluções contábeis integradas para simplificar
+                processos, organizar sua empresa e apoiar
+                decisões importantes.
+            </p>
+
+        </div>
+
+        <div class="services-grid">
+
+            <article class="service-card reveal">
+
+                <span class="service-number">01</span>
+
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="4" y="3" width="16" height="18" rx="2"/>
+                        <path d="M8 8h8M8 12h8M8 16h4"/>
+                    </svg>
+                </div>
+
+                <h3>Contabilidade empresarial</h3>
+                <p>Organização contábil e acompanhamento para uma gestão mais eficiente.</p>
+
+            </article>
+
+            <article class="service-card reveal delay-1">
+
+                <span class="service-number">02</span>
+
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+
+                <h3>Gestão fiscal e tributária</h3>
+                <p>Controle das obrigações fiscais e orientação tributária para sua empresa.</p>
+
+            </article>
+
+            <article class="service-card reveal delay-2">
+
+                <span class="service-number">03</span>
+
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3"/>
+                        <path d="M3 21v-2a6 6 0 0 1 12 0v2M17 11a3 3 0 1 0 0-6M18 15a5 5 0 0 1 3 4v2"/>
+                    </svg>
+                </div>
+
+                <h3>Departamento pessoal</h3>
+                <p>Rotinas trabalhistas, folha de pagamento e administração de colaboradores.</p>
+
+            </article>
+
+            <article class="service-card reveal">
+
+                <span class="service-number">04</span>
+
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 9h.01M15 9h.01M9 12h.01M15 12h.01"/>
+                    </svg>
+                </div>
+
+                <h3>Abertura de empresas</h3>
+                <p>Orientação e suporte para tirar sua ideia do papel e formalizar seu negócio.</p>
+
+            </article>
+
+            <article class="service-card reveal delay-1">
+
+                <span class="service-number">05</span>
+
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 17l6-6 4 4 8-9"/>
+                        <path d="M15 6h6v6"/>
+                    </svg>
+                </div>
+
+                <h3>Planejamento tributário</h3>
+                <p>Análise de cenários e estratégias para uma estrutura tributária adequada.</p>
+
+            </article>
+
+            <article class="service-card reveal delay-2">
+
+                <span class="service-number">06</span>
+
+                <div class="service-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2M8 2v3M16 2v3"/>
+                    </svg>
+                </div>
+
+                <h3>Consultoria contábil</h3>
+                <p>Orientação especializada para apoiar decisões e acompanhar a evolução empresarial.</p>
+
+            </article>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="section differentials" id="diferenciais">
+
+    <div class="container diff-grid">
+
+        <div class="reveal">
+
+            <div class="section-label" style="color:#a6be39">
+                02 / NOSSO DIFERENCIAL
+            </div>
+
+            <h2 class="section-heading">
+                CONTABILIDADE NÃO É SÓ SOBRE NÚMEROS.
+                <span class="diff-highlight">É SOBRE DECISÕES.</span>
+            </h2>
+
+            <p class="section-description">
+                Mais do que cumprir obrigações, acreditamos
+                em uma contabilidade que participa da evolução
+                e das escolhas do seu negócio.
+            </p>
+
+            <div class="diff-list">
+
+                <div class="diff-item">
+                    <span>01</span>
+                    <strong>Mais controle para sua empresa.</strong>
+                </div>
+
+                <div class="diff-item">
+                    <span>02</span>
+                    <strong>Mais clareza na gestão.</strong>
+                </div>
+
+                <div class="diff-item">
+                    <span>03</span>
+                    <strong>Mais estratégia para crescer.</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="strategy-graphic reveal delay-2">
+
+            <div class="graphic-ring"></div>
+
+            <div class="graphic-core">
+                RENACON
+            </div>
+
+            <div class="graphic-point p1">⌁</div>
+            <div class="graphic-point p2">↗</div>
+            <div class="graphic-point p3">◎</div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- CHAMADA FINAL -->
+<section class="final-cta" id="contato">
+
+    <div class="container">
+
+        <div class="cta-box reveal">
+
+            <div class="cta-content">
+
+                <div class="section-label" style="color:#a6be39">
+                    03 / SEU PRÓXIMO CAPÍTULO
+                </div>
+
+                <h2>
+                    CHEGOU A HORA DE DAR UM
+                    <span>NOVO RUMO À SUA EMPRESA.</span>
+                </h2>
+
+                <p>
+                    A RENACON está pronta para fazer parte
+                    da evolução do seu negócio.
+                </p>
+
+                <a href="#" class="btn btn-primary whatsapp-link">
+                    SOLICITAR ATENDIMENTO <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#inicio" class="brand">
+                    <div class="brand-symbol">R</div>
+                    <div>
+                        RENACON<span>.</span>
+                        <small>CONTABILIDADE</small>
+                    </div>
+                </a>
+
+                <p>
+                    Inteligência contábil e estratégia
+                    para empresas que querem ir mais longe.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+                <h4>NAVEGAÇÃO</h4>
+                <a href="#inicio">Início</a>
+                <a href="#servicos">Soluções</a>
+                <a href="#diferenciais">Diferenciais</a>
+                <a href="#contato">Contato</a>
+            </div>
+
+            <div class="footer-column">
+                <h4>CONTATO</h4>
+                <p class="footer-phone">Telefone não informado</p>
+                <p class="footer-email">E-mail não informado</p>
+                <p class="footer-address">Endereço não informado</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> RENACON CONTABILIDADE. Todos os direitos reservados.</span>
+            <span>INTELIGÊNCIA. ESTRATÉGIA. EVOLUÇÃO.</span>
+        </div>
+
+    </div>
+</footer>
+
+<!-- WHATSAPP FLUTUANTE -->
+<a href="#" class="whatsapp whatsapp-link" aria-label="Fale pelo WhatsApp">
+    <svg viewBox="0 0 24 24">
+        <path d="M20.52 3.48A11.9 11.9 0 0 0 12.04 0C5.45 0 .09 5.36.09 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.23-1.64a11.9 11.9 0 0 0 5.8 1.48h.01C18.63 23.84 24 18.48 24 11.89a11.85 11.85 0 0 0-3.48-8.41zM12.04 21.8a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.61-.24-.37a9.85 9.85 0 0 1-1.52-5.25c0-5.48 4.46-9.94 9.95-9.94a9.87 9.87 0 0 1 7.04 2.92 9.87 9.87 0 0 1 2.91 7.04c0 5.49-4.46 9.95-9.95 9.95zm5.46-7.45c-.3-.15-1.77-.87-2.05-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.08 4.5.71.31 1.26.5 1.69.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+</a>
+
+<script>
+
+/* =====================================
+   CONFIGURAÇÕES DA RENACON
+   Edite os campos abaixo.
+===================================== */
+
+const CONFIG = {
+
+    nome: "RENACON CONTABILIDADE",
+
+    // Insira o número com DDI e DDD, somente números.
+    whatsapp: "",
+
+    telefone: "",
+    email: "",
+    endereco: "",
+
+    mensagem: "Olá! Gostaria de conhecer os serviços da RENACON CONTABILIDADE."
+};
+
+
+/* =====================================
+   PRELOADER
+===================================== */
+
+window.addEventListener("load", () => {
+    setTimeout(() => {
+        document.getElementById("preloader").classList.add("hide");
+    }, 650);
+});
+
+
+/* =====================================
+   HEADER AO ROLAR
+===================================== */
+
+const header = document.getElementById("header");
+
+window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+
+/* =====================================
+   MENU MOBILE
+===================================== */
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    navLinks.classList.toggle("active");
+
+    menuToggle.textContent =
+        navLinks.classList.contains("active") ? "✕" : "☰";
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+    });
+
+});
+
+
+/* =====================================
+   REVELAÇÃO DURANTE A ROLAGEM
+===================================== */
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+
+/* =====================================
+   PARTÍCULAS ANIMADAS
+===================================== */
+
+const particlesContainer = document.getElementById("particles");
+
+for (let i = 0; i < 32; i++) {
+
+    const particle = document.createElement("span");
+
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.top = (60 + Math.random() * 60) + "%";
+    particle.style.animationDuration = (5 + Math.random() * 10) + "s";
+    particle.style.animationDelay = (Math.random() * 8) + "s";
+
+    particlesContainer.appendChild(particle);
+
+}
+
+
+/* =====================================
+   PARALLAX SUAVE
+===================================== */
+
+const visualArea = document.querySelector(".visual-area");
+const dashboard = document.querySelector(".dashboard");
+
+if (window.matchMedia("(pointer: fine)").matches) {
+
+    visualArea.addEventListener("mousemove", (event) => {
+
+        const rect = visualArea.getBoundingClientRect();
+
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+
+        dashboard.style.transform =
+            `rotateY(${-9 + x * 10}deg) rotateX(${5 - y * 8}deg)`;
+
+    });
+
+    visualArea.addEventListener("mouseleave", () => {
+        dashboard.style.transform = "";
+    });
+
+}
+
+
+/* =====================================
+   WHATSAPP CONFIGURÁVEL
+===================================== */
+
+document.querySelectorAll(".whatsapp-link").forEach(link => {
+
+    if (CONFIG.whatsapp.trim() !== "") {
+
+        link.href =
+            "https://wa.me/" +
+            CONFIG.whatsapp.replace(/\D/g, "") +
+            "?text=" +
+            encodeURIComponent(CONFIG.mensagem);
+
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+    } else {
+
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            alert("Configure o número do WhatsApp no início do código.");
+        });
+
+    }
+
+});
+
+
+/* =====================================
+   INFORMAÇÕES DO RODAPÉ
+===================================== */
+
+document.querySelector(".footer-phone").textContent =
+    CONFIG.telefone || "Telefone não informado";
+
+document.querySelector(".footer-email").textContent =
+    CONFIG.email || "E-mail não informado";
+
+document.querySelector(".footer-address").textContent =
+    CONFIG.endereco || "Endereço não informado";
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
